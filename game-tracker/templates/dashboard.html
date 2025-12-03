@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Game Tracker</title>
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+    <style>
+        /* Dashboard Page Styles */
+        .dashboard-section {
+            min-height: 100vh;
+            padding: 120px 20px 60px 20px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00f0ff, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #a0a0a0;
+        }
+
+        /* Dashboard Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00f0ff, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Currently Playing Section */
+        .currently-playing {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .currently-playing h3 {
+            color: #00f0ff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .game-display {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .game-cover-large {
+            width: 150px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 240, 255, 0.5);
+            flex-shrink: 0;
+        }
+
+        .game-cover-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-details {
+            flex-grow: 1;
+        }
+
+        .game-details h4 {
+            color: #00f0ff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .game-details p {
+            color: #a0a0a0;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .play-time {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .time-item {
+            background: rgba(0, 240, 255, 0.1);
+            border-left: 3px solid #00f0ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .time-label {
+            color: #a0a0a0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .time-value {
+            color: #00f0ff;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Game Selection */
+        .game-selection {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .game-selection h3 {
+            color: #00f0ff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .game-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .game-list-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-list-item:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: rgba(0, 240, 255, 0.5);
+        }
+
+        .game-list-item.active {
+            background: rgba(0, 240, 255, 0.2);
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .game-list-item-name {
+            color: #00f0ff;
+            font-weight: 600;
+        }
+
+        .game-list-item-hours {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        /* Gaming History */
+        .gaming-history {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+            grid-column: 1 / -1;
+        }
+
+        .gaming-history h3 {
+            color: #00f0ff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table thead {
+            border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .history-table th {
+            color: #00f0ff;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .history-table td {
+            color: #a0a0a0;
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .history-table tbody tr:hover {
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-completed {
+            background: rgba(0, 240, 255, 0.2);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+        }
+
+        .status-playing {
+            background: rgba(255, 0, 85, 0.2);
+            color: #ff0055;
+            border: 1px solid rgba(255, 0, 85, 0.5);
+        }
+
+        .status-paused {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+            border: 1px solid rgba(255, 165, 0, 0.5);
+        }
+
+        /* Scrollbar Styling */
+        .game-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .game-list::-webkit-scrollbar-track {
+            background: rgba(0, 240, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .game-list::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .game-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.5);
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-display {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .game-cover-large {
+                width: 120px;
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-section {
+                padding: 100px 15px 40px 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .play-time {
+                flex-direction: column;
+            }
+
+            .history-table {
+                font-size: 0.85rem;
+            }
+
+            .history-table th,
+            .history-table td {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .game-cover-large {
+                width: 100px;
+                height: 140px;
+            }
+
+            .game-details h4 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* No game selected message */
+        .no-game-selected {
+            color: #a0a0a0;
+            text-align: center;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Enhanced Background Elements -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Game-Tracker</a>
+            <ul class="nav-links">
+                <li><a href="register.html">Register</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About-Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-bottom">
+                <a href="dashboard.html" class="cyber-button">Dashboard</a>
+            </div>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="mobile-menu-logo"></a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <div class="mobile-menu-cta">
+            <a href="dashboard.html" class="cyber-button">View Dashboard</a>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <div class="section-header">
+                <h1 class="section-title">Gaming Dashboard</h1>
+                <p class="section-subtitle">Track your gaming progress and statistics</p>
+            </div>
+
+            <!-- Overall Statistics -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Games Played</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Total Hours</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Games Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">8.5</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Currently Playing -->
+                <div class="currently-playing">
+                    <h3>Currently Playing</h3>
+                    <div id="currentGameDisplay" class="game-display">
+                        <div class="no-game-selected">Select a game from the list to view details</div>
+                    </div>
+                </div>
+
+                <!-- Game Selection -->
+                <div class="game-selection">
+                    <h3>Your Games</h3>
+                    <div class="game-list" id="gameList">
+                        <div class="game-list-item" onclick="selectGame(this, 'Cyberpunk 2077', 'https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=300&fit=crop', 'CD Projekt Red', 45, 'Playing', 'Aug 15, 2024')">
+                            <div>
+                                <div class="game-list-item-name">Cyberpunk 2077</div>
+                                <div class="game-list-item-hours">45 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">▶</div>
+                        </div>
+                        <div class="game-list-item" onclick="selectGame(this, 'Elden Ring', 'https://images.unsplash.com/photo-1538481143235-5d8c50eaf359?w=400&h=300&fit=crop', 'FromSoftware', 87, 'Completed', 'Jul 20, 2024')">
+                            <div>
+                                <div class="game-list-item-name">Elden Ring</div>
+                                <div class="game-list-item-hours">87 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">✓</div>
+                        </div>
+                        <div class="game-list-item" onclick="selectGame(this, 'Baldur\'s Gate 3', 'https://images.unsplash.com/photo-1535869788-f3e9c4f0b5b0?w=400&h=300&fit=crop', 'Larian Studios', 120, 'Completed', 'Jun 10, 2024')">
+                            <div>
+                                <div class="game-list-item-name">Baldur's Gate 3</div>
+                                <div class="game-list-item-hours">120 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">✓</div>
+                        </div>
+                        <div class="game-list-item" onclick="selectGame(this, 'The Legend of Zelda', 'https://images.unsplash.com/photo-1611532736579-6b16e2b50449?w=400&h=300&fit=crop', 'Nintendo', 56, 'Paused', 'May 5, 2024')">
+                            <div>
+                                <div class="game-list-item-name">The Legend of Zelda</div>
+                                <div class="game-list-item-hours">56 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">⏸</div>
+                        </div>
+                        <div class="game-list-item" onclick="selectGame(this, 'Hollow Knight', 'https://images.unsplash.com/photo-1556742212-5b321f3c261d?w=400&h=300&fit=crop', 'Team Cherry', 32, 'Playing', 'Aug 1, 2024')">
+                            <div>
+                                <div class="game-list-item-name">Hollow Knight</div>
+                                <div class="game-list-item-hours">32 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">▶</div>
+                        </div>
+                        <div class="game-list-item" onclick="selectGame(this, 'Starfield', 'https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&h=300&fit=crop', 'Bethesda', 28, 'Paused', 'Jul 15, 2024')">
+                            <div>
+                                <div class="game-list-item-name">Starfield</div>
+                                <div class="game-list-item-hours">28 hours played</div>
+                            </div>
+                            <div class="game-list-item-hours">⏸</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaming History -->
+                <div class="gaming-history">
+                    <h3>Gaming History</h3>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Game Title</th>
+                                <th>Status</th>
+                                <th>Hours Played</th>
+                                <th>Last Played</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cyberpunk 2077</td>
+                                <td><span class="status-badge status-playing">Playing</span></td>
+                                <td>45 hours</td>
+                                <td>Today</td>
+                                <td>★★★★☆ 8.5/10</td>
+                            </tr>
+                            <tr>
+                                <td>Elden Ring</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>87 hours</td>
+                                <td>2 days ago</td>
+                                <td>★★★★★ 9.2/10</td>
+                            </tr>
+                            <tr>
+                                <td>Baldur's Gate 3</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>120 hours</td>
+                                <td>1 week ago</td>
+                                <td>★★★★★ 9.5/10</td>
+                            </tr>
+                            <tr>
+                                <td>The Legend of Zelda</td>
+                                <td><span class="status-badge status-paused">Paused</span></td>
+                                <td>56 hours</td>
+                                <td>3 days ago</td>
+                                <td>★★★★★ 9.8/10</td>
+                            </tr>
+                            <tr>
+                                <td>Hollow Knight</td>
+                                <td><span class="status-badge status-playing">Playing</span></td>
+                                <td>32 hours</td>
+                                <td>Today</td>
+                                <td>★★★★★ 9.1/10</td>
+                            </tr>
+                            <tr>
+                                <td>Starfield</td>
+                                <td><span class="status-badge status-paused">Paused</span></td>
+                                <td>28 hours</td>
+                                <td>5 days ago</td>
+                                <td>★★★★☆ 8.7/10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Terms of Service</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Documentation</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Game Tracker. All gaming adventures reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to handle game selection
+        function selectGame(element, gameName, gameImage, developer, hours, status, lastPlayed) {
+            // Remove active class from all items
+            document.querySelectorAll('.game-list-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            element.classList.add('active');
+            
+            // Update the currently playing display
+            const displayDiv = document.getElementById('currentGameDisplay');
+            
+            let statusBadgeClass = '';
+            if (status === 'Playing') {
+                statusBadgeClass = 'status-playing';
+            } else if (status === 'Completed') {
+                statusBadgeClass = 'status-completed';
+            } else if (status === 'Paused') {
+                statusBadgeClass = 'status-paused';
+            }
+            
+            displayDiv.innerHTML = `
+                <div class="game-cover-large">
+                    <img src="${gameImage}" alt="${gameName}">
+                </div>
+                <div class="game-details">
+                    <h4>${gameName}</h4>
+                    <p><strong>Developer:</strong> ${developer}</p>
+                    <p><strong>Status:</strong> <span class="status-badge ${statusBadgeClass}">${status}</span></p>
+                    <p><strong>Last Played:</strong> ${lastPlayed}</p>
+                    <div class="play-time">
+                        <div class="time-item">
+                            <div class="time-label">Total Hours</div>
+                            <div class="time-value">${hours}h</div>
+                        </div>
+                        <div class="time-item">
+                            <div class="time-label">Session Time</div>
+                            <div class="time-value">${Math.floor(Math.random() * 8) + 1}h</div>
+                        </div>
+                        <div class="time-item">
+                            <div class="time-label">Avg Per Session</div>
+                            <div class="time-value">${(hours / (Math.floor(Math.random() * 20) + 10)).toFixed(1)}h</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+            });
+        }
+
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+            });
+        }
+
+        if (mobileMenuOverlay) {
+            mobileMenuOverlay.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>

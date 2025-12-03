@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - Game Tracker</title>
+    <link href="templatemo-nexus-style.css" rel="stylesheet">
+    <style>
+        /* Centered Games Page Styles */
+        .games-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 120px 20px 60px 20px;
+        }
+
+        .games-container {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00f0ff, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+
+        .games-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .search-input,
+        .filter-select {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .filter-select {
+            min-width: 180px;
+        }
+
+        .search-input::placeholder {
+            color: #666666;
+        }
+
+        .search-input:focus,
+        .filter-select:focus {
+            outline: none;
+            border-color: #00f0ff;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .game-card {
+            background: rgba(20, 20, 30, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .game-card:hover {
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .game-cover {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(255, 0, 85, 0.1));
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .cover-image {
+            transform: scale(1.05);
+        }
+
+        .cover-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(255, 0, 85, 0.1));
+        }
+
+        .game-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 240, 255, 0.9);
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            color: #00f0ff;
+            margin-bottom: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .game-developer {
+            font-size: 0.85rem;
+            color: #a0a0a0;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .stars {
+            color: #ff0055;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-value {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            color: #00f0ff;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.2);
+            border-color: rgba(0, 240, 255, 0.8);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-small {
+            width: 100%;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .games-filter {
+                flex-direction: column;
+            }
+
+            .search-input {
+                max-width: 100%;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .games-section {
+                padding: 100px 15px 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- Enhanced Background Elements -->
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+    
+    <div class="particles" id="particlesContainer"></div>
+    <div class="data-streams" id="dataStreams"></div>
+    
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+    
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Game-Tracker</a>
+            <ul class="nav-links">
+                <li><a href="register.html">Register</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About-Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-bottom">
+                <a href="#" class="cyber-button">Login</a>
+            </div>
+            <button class="mobile-menu-button" id="mobileMenuBtn">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="mobile-menu-logo"></a>
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        </div>
+        <div class="mobile-menu-cta">
+            <a href="register.html" class="cyber-button">Start Tracking</a>
+        </div>
+        <nav class="mobile-menu-nav">
+            <ul>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Games Section -->
+    <section class="games-section">
+        <div class="games-container">
+            <div class="section-header">
+                <h1 class="section-title">Game Catalog</h1>
+                <p class="section-subtitle">Explore thousands of games and start tracking your collection</p>
+            </div>
+            
+            <div class="games-filter">
+                <input type="text" class="search-input" placeholder="Search games...">
+                <select class="filter-select">
+                    <option value="">All Genres</option>
+                    <option value="action">Action</option>
+                    <option value="rpg">RPG</option>
+                    <option value="strategy">Strategy</option>
+                    <option value="puzzle">Puzzle</option>
+                    <option value="adventure">Adventure</option>
+                    <option value="sports">Sports</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">All Platforms</option>
+                    <option value="pc">PC</option>
+                    <option value="ps5">PlayStation 5</option>
+                    <option value="xbox">Xbox Series X</option>
+                    <option value="switch">Nintendo Switch</option>
+                    <option value="mobile">Mobile</option>
+                </select>
+            </div>
+            
+            <div class="games-grid">
+                <!-- Game Card 1 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/elden.jpg" alt="Elden Ring">
+
+                        <div class="game-status">Not Started</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Elden Ring</h3>
+                        <p class="game-developer">FromSoftware</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">9.2/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">Add to Collection</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 2 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/cyber.jpg" alt="cyber punk 2077">
+
+                        <div class="game-status">Playing</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Cyberpunk 2077</h3>
+                        <p class="game-developer">CD Projekt Red</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-value">8.5/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 3 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/zeldqa.jpg" alt="Zeelda">
+                        <div class="game-status">Completed</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">The Legend of Zelda</h3>
+                        <p class="game-developer">Nintendo</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">9.8/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">Write Review</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 4 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/starfield.jpg" alt="Starfield">
+                        <div class="game-status">Wishlist</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Starfield</h3>
+                        <p class="game-developer">Bethesda</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-value">8.7/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">Add to Wishlist</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 5 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/bald.jpg" alt="baldur">
+                        <div class="game-status">Not Started</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Baldur's Gate 3</h3>
+                        <p class="game-developer">Larian Studios</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">9.5/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">Add to Collection</a>
+                    </div>
+                </div>
+                
+                <!-- Game Card 6 -->
+                <div class="game-card">
+                    <div class="game-cover">
+                        <img src="images/hollow.jpg" alt="hollow">
+                        <div class="game-status">Playing</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Hollow Knight</h3>
+                        <p class="game-developer">Team Cherry</p>
+                        <div class="game-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">9.1/10</span>
+                        </div>
+                        <a href="#" class="btn-secondary btn-small">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Terms of Service</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Documentation</a>
+                <span class="footer-separator">•</span>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Game Tracker. All gaming adventures reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="templatemo-nexus-scripts.js"></script>
+</body>
+</html>
